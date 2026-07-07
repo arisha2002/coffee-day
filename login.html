@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Access your Coffeda account to manage your courses and learning progress.">
+    <title>Coffeda Login</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: none;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header-custom {
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 25px;
+            border-bottom: none;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+        }
+
+        .btn-login {
+            width: 100%;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #0d6efd, #4e73df);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #0b5ed7, #3b5edd);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .form-link {
+            text-decoration: none;
+            color: #4e73df;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .form-link:hover {
+            color: #1cc88a;
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #6c757d;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: .25em;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: .25em;
+        }
+
+        .social-btn {
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card login-card">
+    <h1 class="card-header-custom h3 mb-0">
+        <i class="bi bi-cup-hot-fill me-2"></i>Coffeda Login
+    </h1>
+
+    <div class="card-body p-4">
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="emailInput" class="form-label">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-envelope-fill text-muted"></i></span>
+                    <input type="email" id="emailInput" class="form-control" placeholder="name@example.com" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="passwordInput" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="bi bi-lock-fill text-muted"></i></span>
+                    <input type="password" id="passwordInput" class="form-control" placeholder="Enter Password" required>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label text-muted" for="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+                <a href="#" id="forgotPasswordLink" class="form-link small">Forgot Password?</a>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-login mb-3">
+                Sign In
+            </button>
+            
+            <div class="divider">or continue with</div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <button type="button" id="googleLoginBtn" class="btn btn-outline-secondary social-btn w-100 btn-sm">
+                        <i class="bi bi-google me-2 text-danger"></i>Google
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button type="button" id="facebookLoginBtn" class="btn btn-outline-secondary social-btn w-100 btn-sm">
+                        <i class="bi bi-facebook me-2 text-primary"></i>Facebook
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <span class="text-muted">Don't have an account?</span>
+                <a href="regis.html" id="registerRedirectLink" class="form-link ms-1">Register Here</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
